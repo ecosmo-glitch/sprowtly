@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="description" content="About Phoebe">
+        <meta name="description" content="Management Center for NonProfit">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Management Center (NonProfit)</title>
 
@@ -10,6 +10,225 @@
 
     </head>
     <body>
-        
+        <nav>
+
+            <h1 class="logo">🌱 Sprowtly</h1>
+
+            <a href="">Dashboard</a>
+
+            <a href="">Management</a>
+
+            <a href=""">Log Out</a>
+
+        </nav>
+
+        <header>
+            <h1>Management Center</h1>
+
+            <p>Manage your opportunities and
+            grow your community.</p>
+        </header>
+
+        <div class="tabs">
+
+            <button onclick="showTab('posts')">
+                Posts
+            </button>
+
+            <button onclick="showTab('applications')">
+                Applications
+            </button>
+
+            <button onclick="showTab('volunteers')">
+                Volunteers
+            </button>
+
+            <button onclick="showTab('schedule')">
+                Schedule
+            </button>
+
+            <button onclick="showTab('attendance')">
+                Attendance
+            </button>
+
+        </div>
+
+        <section id="posts" class="tab-content">
+
+            <div class="section-heading">
+
+                <h2>Manage Opportunities</h2>
+
+                <button onclick="toggleForm()">
+                    + Create Post
+                </button>
+
+            </div>
+
+            <form id="postForm" hidden>
+
+                <h2>Volunteer Opportunity</h2>
+
+                <label for="eventName">Opportunity Name</label>
+                <input type="text" id="eventName" required>
+
+                <label for="category">Category</label>
+
+                <select id="category">
+                    <option>Environment</option>
+                    <option>Community</option>
+                    <option>Animals</option>
+                    <option>Education</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="eventDate">Date</label>
+                <input type="date" id="eventDate" required>
+
+                <label for="eventTime">Time</label>
+                <input type="time" id="eventTime" required>
+
+                <label for="location">Location</label>
+                <input type="text" id="location" required>
+
+                <label for="capacity">Volunteer Capacity</label>
+                <input type="number" id="capacity"
+                    min="1" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" required></textarea>
+
+                <button type="submit">Save Post</button>
+
+            </form>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Opportunity</th>
+                            <th>Date</th>
+                            <th>Capacity</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="postList">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section id="applications"
+                class="tab-content" hidden>
+
+            <h2>Volunteer Applications</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Volunteer</th>
+                            <th>Opportunity</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applicationList">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section id="volunteers"
+                class="tab-content" hidden>
+
+            <h2>Volunteer Directory</h2>
+
+            <input type="search"
+                id="volunteerSearch"
+                placeholder="Search volunteers..."
+                oninput="displayVolunteers()">
+
+            <div id="volunteerList" class="cards">
+            </div>
+
+        </section>
+
+        <section id="schedule"
+                class="tab-content" hidden>
+
+            <h2>Organization Schedule</h2>
+
+            <label for="scheduleDate">Filter by Date</label>
+
+            <input type="date" id="scheduleDate"
+                onchange="displaySchedule()">
+
+            <button onclick="clearScheduleFilter()">
+                Show All
+            </button>
+
+            <div id="scheduleList">
+            </div>
+
+        </section>
+
+        <section id="attendance"
+                class="tab-content" hidden>
+
+            <h2>Attendance and Service Hours</h2>
+
+            <label for="attendanceEvent">
+                Select Opportunity
+            </label>
+
+            <select id="attendanceEvent"
+                    onchange="displayAttendance()">
+            </select>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Volunteer</th>
+                            <th>Present</th>
+                            <th>Hours</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceList">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <button onclick="saveAttendance()">
+                Save Attendance
+            </button>
+
+            <p id="attendanceMessage"></p>
+
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Sprowtly</p>
+        </footer>
+
+        <script src="management.js"></script>
     </body>
 </html>

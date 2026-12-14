@@ -1,0 +1,150 @@
+:root {
+    --primary-color: #315B43;
+    --secondary-color: #E2EBD4;
+    --background-color: #FAF8EF;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--primary-color);
+}
+
+nav {
+    background-color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 15px;
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+header {
+    background-color: var(--secondary-color);
+    text-align: center;
+    padding: 50px;
+}
+
+header h1 {
+    font-size: 36px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+.mission {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 40px;
+}
+
+.mission img {
+    width: 35%;
+}
+
+.mission div {
+    flex: 1;
+}
+
+.mission p {
+    line-height: 1.6;
+}
+
+.why-sprowtly {
+    padding: 20px;
+}
+
+.heading {
+    text-align: center;
+    font-size: 28px;
+}
+
+.cards {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background-color: var(--secondary-color);
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    flex: 1;
+}
+
+.join {
+    background-color: var(--secondary-color);
+    text-align: center;
+    padding: 40px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background-color: #53734C;
+}
+
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+
+
+
+@media (max-width: 767px) {
+
+     nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .mission {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .mission img {
+        width: 80%;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    header {
+        padding: 25px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+
+}
+
+@media (min-width: 1024px) {
+
+}
