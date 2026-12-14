@@ -1,14 +1,147 @@
-    <!DOCTYPE html>
-    <html lang="en">
+<!DOCTYPE html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="description" content="About Phoebe">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Dashboard (Nonprofit)</title>
+        <title>Organization Dashboard</title>
 
-        <link rel="stylesheet" href="./global.css" type="text/css">
+        <link rel="stylesheet" href="./dashboard.css" type="text/css">
     </head>
     <body>
         
+        <nav>
+
+            <h1 class="logo">🌱 Sprowtly</h1>
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <a href="management.html">Management</a>
+
+            <a href="index.html">Log Out</a>
+
+        </nav>
+        
+        <header>
+
+            <h1>Organization Dashboard</h1>
+
+            <p>Welcome back! See how your
+            community is growing.</p>
+
+        </header>
+
+        <section class="stats">
+
+            <div class="card">
+                <h3>Active Opportunities</h3>
+                <p id="activePosts">5</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending Applications</h3>
+                <p id="pendingApps">8</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Volunteers</h3>
+                <p id="totalVolunteers">24</p>
+            </div>
+
+            <div class="card">
+                <h3>Service Hours</h3>
+                <p id="serviceHours">156</p>
+            </div>
+
+        </section>
+
+        <section class="dashboard-middle">
+
+    <!-- Impact Calendar -->
+    <div class="calendar-box">
+
+        <h2>Impact Calendar</h2>
+
+        <!-- Calendar Header -->
+        <div class="calendar-header">
+
+            <button id="prevMonth">&lt;</button>
+
+            <h3 id="monthYear">December 2026</h3>
+
+            <button id="nextMonth">&gt;</button>
+
+        </div>
+
+        <!-- Calendar Dates -->
+        <div class="calendar" id="calendar">
+        </div>
+
+        <!-- Calendar Legend -->
+        <div class="legend">
+
+            <p>
+                <span class="full"></span>
+                Fully Staffed
+            </p>
+
+            <p>
+                <span class="almost"></span>
+                Almost Full
+            </p>
+
+            <p>
+                <span class="needed"></span>
+                Needs Volunteers
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Needs Attention -->
+    <div class="attention">
+
+        <h2>Needs Attention</h2>
+
+        <div class="alert-card">
+
+            <h3>Park Cleanup</h3>
+
+            <p>3 / 10 volunteers</p>
+
+            <progress class="low"
+                      value="3" max="10">
+            </progress>
+
+        </div>
+
+        <div class="alert-card">
+
+            <h3>Food Drive</h3>
+
+            <p>12 / 15 volunteers</p>
+
+            <progress class="medium"
+                      value="12" max="15">
+            </progress>
+
+        </div>
+
+        <hr>
+
+        <h3>Pending Applications</h3>
+
+        <p>8 applications need review.</p>
+
+        <a class="btn" href="management.html">
+            Manage Applications
+        </a>
+
+    </div>
+
+</section>                  
+
+
     </body>
 </html>
