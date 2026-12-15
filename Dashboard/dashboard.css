@@ -1,4 +1,318 @@
+:root {
+    --primary-color: #315B43;
+    --secondary-color: #E2EBD4;
+    --background-color: #FAF8EF;
+
+    --full-color: #ACDFA5;
+    --almost-color: #F5D991;
+    --needed-color: #F2B5AD;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--primary-color);
+}
+
+nav {
+    background-color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 15px;
+    color: white;
+}
+
+.logo {
+    font-size: 28px;
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    flex: 1;
+}
+
+.card h3 {
+    font-size: 16px;
+}
+
+.card p {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.dashboard-middle {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.calendar-box {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    flex: 2;
+    min-width: 0;
+}
+
+.attention {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    flex: 1;
+}
+
+/* Explanation: The calendar needs more space than the attention area, so we give it flex: 2 while the attention area receives flex: 1. */
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.day {
+    background-color: #F4F4F4;
+    padding: 15px;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.full {
+    background-color: var(--full-color);
+}
+
+.almost {
+    background-color: var(--almost-color);
+}
+
+.needed {
+    background-color: var(--needed-color);
+}
+
+/* Explanation: CSS Grid creates seven equally sized columns for the days of the week.
+
+The three color classes will eventually be assigned to calendar dates by JavaScript based on volunteer capacity. */
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.legend p {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.legend span {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+}
+
+/* Explanation: The span elements become small colored squares. Flexbox places each square next to its corresponding label. */
+
+.alert-card {
+    background-color: var(--background-color);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.alert-card h3 {
+    margin-top: 0;
+}
+
+progress {
+    width: 100%;
+    height: 15px;
+}
+
+.low {
+    accent-color: #C66C5F;
+}
+
+.medium {
+    accent-color: #D3AD55;
+}
+
+/* Explanation: Each alert receives its own card. The progress bar changes color depending on the staffing level. */
+
+.reports {
+    background-color: white;
+    margin: 20px;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.filters {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.filters div {
+    flex: 1;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #CCCCCC;
+    border-radius: 5px;
+}
+
+/* Explanation: This gives the report its own container and places the two dropdown filters side by side. */
+
+.chart-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.chart-row p {
+    width: 130px;
+}
+
+.bar-track {
+    flex: 1;
+    background-color: var(--secondary-color);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.bar {
+    background-color: #53734C;
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+    text-align: right;
+    font-size: 14px;
+}
+
+.report-summary {
+    margin-top: 25px;
+}
+
+/* Explanation: The .bar-track represents the entire available width, while .bar represents the actual amount of service hours.
+
+This is a simple way to create a chart without advanced JavaScript. */
+
+button, .btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .btn:hover {
+    background-color: #53734C;
+}
+
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Explanation: We're combining the button and .btn selectors so regular buttons and links styled as buttons have the same appearance. */
+
+@media (max-width: 600px) {
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .stats {
+        flex-wrap: wrap;
+    }
+
+    .card {
+        flex: 1 1 40%;
+    }
+
+    .dashboard-middle {
+        flex-direction: column;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .day {
+        padding: 8px;
+    }
+
+    .chart-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    .chart-row p {
+        width: auto;
+    }
+
+}
+
+
+
+
+
 @media (max-width: 767px) {
+
 
 }
 
