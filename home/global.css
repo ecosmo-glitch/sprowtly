@@ -1,7 +1,184 @@
-@media (max-width: 767px) {
-
+/* Sprowtly home page colors */
+:root {
+    --home-green: #305943;
+    --home-sage: #e3ecd4;
+    --home-cream: #faf9f0;
 }
 
-@media (min-width: 1024px) {
+/* Page layout */
+.sprowtly-home {
+    margin: 0;
+    background-color: var(--home-cream);
+    color: #171914;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+    text-align: center;
+}
 
+.home-bar, .home-content {
+    width: 92%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.sprowtly-home h1, .sprowtly-home h2, .sprowtly-home h3 {
+    color: var(--home-green);
+    line-height: 1.2;
+    margin: 0 0 16px;
+}
+
+.sprowtly-home p {
+    margin: 0;
+}
+
+.sprowtly-home section, .home-roles {
+    margin-bottom: 30px;
+}
+
+/* Header and footer */
+.sprowtly-home header, .sprowtly-home footer {
+    background-color: var(--home-green);
+    color: white;
+    padding: 18px 0;
+}
+
+.home-logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.home-bar nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.sprowtly-home a {
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    padding: 6px 0;
+}
+
+.sprowtly-home a:hover, .sprowtly-home a:focus {
+    text-decoration: underline;
+}
+
+.sprowtly-home a:focus {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+/* Introduction and mission */
+.home-banner {
+    background-color: var(--home-sage);
+    padding: 32px 16px;
+}
+
+.sprowtly-home #about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.sprowtly-home #about p {
+    margin-top: 10px;
+}
+
+/* Plant made with CSS shapes */
+.home-plant {
+    position: relative;
+    flex-shrink: 0;
+    width: 180px;
+    height: 180px;
+    background-color: var(--home-sage);
+    border-radius: 50%;
+}
+
+.home-plant div {
+    position: absolute;
+}
+
+.home-stem {
+    left: 86px;
+    top: 35px;
+    width: 6px;
+    height: 110px;
+    background-color: var(--home-green);
+}
+
+.home-leaf-left, .home-leaf-right {
+    width: 66px;
+    height: 58px;
+}
+
+.home-leaf-left {
+    top: 39px;
+    left: 22px;
+    background-color: #a7c58d;
+    border-radius: 0 65px;
+}
+
+.home-leaf-right {
+    top: 5px;
+    left: 88px;
+    background-color: #53744c;
+    border-radius: 65px 0;
+}
+
+.home-pot {
+    bottom: 0;
+    left: 52px;
+    width: 54px;
+    box-sizing: content-box;
+    border-top: 45px solid #c99d70;
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+}
+
+/* Benefits, volunteers, nonprofits and team */
+.home-row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.home-row article, .home-row > p {
+    flex: 1;
+    padding: 20px;
+    background-color: var(--home-sage);
+    border-radius: 12px;
+}
+
+.sprowtly-home .home-row h3, .sprowtly-home .home-roles h2 {
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.sprowtly-home .home-roles h2 {
+    color: #171914;
+}
+
+/* Tablet and desktop */
+@media (min-width: 640px) {
+    .home-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .home-bar nav {
+        gap: 22px;
+    }
+
+    .home-row, .sprowtly-home #about {
+        flex-direction: row;
+    }
+
+    .sprowtly-home #about, .home-roles {
+        text-align: left;
+    }
 }
