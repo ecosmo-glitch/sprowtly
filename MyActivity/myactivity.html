@@ -11,62 +11,205 @@
 
     </head>
     <body>
-       <nav>
-            <!-- Logo -->
-            <h3>Sprowtly</h3>
-            <!-- Link 1 -->
-            <!-- Link 2 -->
-            <!-- Img -->
+        <!-- Navigation -->
+
+        <nav>
+            <h1 class="logo">🌱 Sprowtly</h1>
+
+            <a href="../Explore/index.html">Explore</a>
+
+            <a href="index.html">My Activity</a>
+
+            <a href="../Home/index.html">Log Out</a>
         </nav>
-        <header>
-            <h1>My Activity</h1>
-            <div>
-                <button></button>
-                <button></button>
-                <button></button>
-                <button></button>
-                <h2></h2>
+
+
+        <!-- Navigation Tabs -->
+
+        <div class="tabs">
+
+            <button onclick="showTab('overview')">
+                Overview
+            </button>
+
+            <button onclick="showTab('applications')">
+                Applications
+            </button>
+
+            <button onclick="showTab('schedule')">
+                Schedule
+            </button>
+
+            <button onclick="showTab('hours')">
+                Service Hours
+            </button>
+
+        </div>
+
+
+        <!-- SECTION 1: Overview -->
+
+        <section id="overview" class="tab-content">
+
+            <h2>Welcome Back!</h2>
+
+            <p>See how your impact is growing.</p>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Pending Applications</h3>
+                    <p id="pendingApps">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Upcoming Opportunities</h3>
+                    <p id="upcomingEvents">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Service Hours</h3>
+                    <p id="totalHours">0</p>
+                </div>
+
             </div>
-        </header>
-        <main>
-            <section>
-                <p></p>
-                <h1></h1>
-            </section>
-            <section>
-                <p></p>
-                <h1></h1>
-            </section>
-            <section>
-                <p></p>
-                <h1></h1>
-            </section>
-            <section>
-                <h2></h2>
-                <!-- Img -->
-                 <p></p>
-                <!-- Img -->
-            </section>
-            <section>
-                <div>
-                    <h2></h2>
-                    <p></p>
-                    <p></p>
+
+
+            <!-- Plant Growth -->
+
+            <div class="growth">
+
+                <h2>Grow Your Impact</h2>
+
+                <img id="plant" src="../images/myactivity/plant (1).png"
+                    alt="Volunteer growth plant">
+
+                <h3>Your Volunteer Journey</h3>
+
+                <p>
+                    Watch your plant grow as you complete
+                    more community service hours.
+                </p>
+
+                <progress id="growthBar"
+                        value="0" max="50">
+                </progress>
+
+                <p id="progressText">0 / 50 hours</p>
+
+            </div>
+
+
+            <!-- Upcoming Events -->
+
+            <div class="upcoming">
+
+                <h2>Upcoming Opportunities</h2>
+
+                <div id="upcomingList">
+
+                    <p>No upcoming opportunities yet.</p>
+
                 </div>
-                <div>
-                    <h2></h2>
-                    <p></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 2: Applications -->
+
+        <section id="applications"
+                class="tab-content" hidden>
+
+            <h2>My Applications</h2>
+
+            <p>Track the status of your applications.</p>
+
+            <div class="cards" id="applicationList">
+
+                <p>No applications yet.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 3: Schedule -->
+
+        <section id="schedule"
+                class="tab-content" hidden>
+
+            <h2>My Volunteer Schedule</h2>
+
+            <p>Keep track of your confirmed opportunities.</p>
+
+            <h3 id="monthYear">December 2026</h3>
+
+            <div class="calendar" id="calendar">
+
+            </div>
+
+            <div class="upcoming">
+
+                <h3>Confirmed Opportunities</h3>
+
+                <div id="scheduleList">
+
+                    <p>No confirmed opportunities yet.</p>
+
                 </div>
-                <div>
-                    <h2></h2>
-                    <p></p>
-                </div>
-            </section>
-        </main>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 4: Service Hours -->
+
+        <section id="hours"
+                class="tab-content" hidden>
+
+            <h2>My Service Hours</h2>
+
+            <p>View your verified community service hours.</p>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Opportunity</th>
+                        <th>Hours</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="hoursList">
+
+                    <tr>
+                        <td colspan="2">
+                            No verified hours yet.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <h3 id="verifiedHours">
+                Total Verified Hours: 0
+            </h3>
+
+        </section>
+
+
+        <!-- Footer -->
+
         <footer>
-            <h2></h2>
-            <p></p>
-            <p></p>
+
+            <p>&copy; 2026 Sprowtly</p>
+
         </footer>
         
     </body>
