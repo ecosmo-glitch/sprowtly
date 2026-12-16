@@ -1,0 +1,223 @@
+:root {
+    --account-green: #305943;
+    --account-sage: #e3ecd4;
+    --account-cream: #faf9f0;
+}
+
+/* Page layout */
+.account-page {
+    margin: 0;
+    background-color: var(--account-cream);
+    color: #171914;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.account-page main {
+    flex: 1;
+}
+
+/* Header and footer */
+.account-page header, .account-page footer {
+    background-color: var(--account-green);
+    color: white;
+    text-align: center;
+    padding: 18px 0;
+}
+
+.account-bar {
+    width: 92%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.account-logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.account-bar nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.account-bar a, .account-page footer a {
+    display: inline-block;
+    color: white;
+    padding: 6px 0;
+    text-decoration: none;
+}
+
+.account-page a:hover, .account-bar [aria-current] {
+    text-decoration: underline;
+}
+
+.account-page p, .account-page h1 {
+    margin: 0;
+}
+
+/* Introduction */
+.account-banner {
+    padding: 24px 16px;
+    background-color: var(--account-sage);
+    text-align: center;
+}
+
+.account-banner h1 {
+    color: var(--account-green);
+}
+
+/* Form layout */
+.account-box {
+    width: 90%;
+    max-width: 510px;
+    margin: 28px auto;
+    padding: 24px 18px;
+    background-color: white;
+    border: 1px solid #cedac8;
+    border-radius: 14px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.account-box small {
+    display: block;
+    margin-top: 6px;
+    color: #47594c;
+    font-size: 14px;
+}
+
+.account-box .storage-note {
+    margin-top: 16px;
+}
+
+.account-box > p {
+    text-align: center;
+}
+
+/* Account type choices */
+.account-box fieldset {
+    margin: 0;
+    padding: 0;
+    border: none;
+    min-width: 0;
+}
+
+.account-box legend, .account-box form > label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.account-box form > label {
+    margin-top: 14px;
+}
+
+.role-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.account-box fieldset label {
+    flex: 1;
+    text-align: center;
+    padding: 12px 6px;
+    border: 1px solid #abbbae;
+    border-radius: 7px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.account-box fieldset label:has(input:checked) {
+    background-color: var(--account-sage);
+    border-color: var(--account-green);
+}
+
+.account-box input[type="radio"] {
+    accent-color: var(--account-green);
+}
+
+/* Change the name label without JavaScript. */
+#sprowtly-register .group-label {
+    display: none;
+}
+
+#sprowtly-register:has(#organization:checked) .person-label {
+    display: none;
+}
+
+#sprowtly-register:has(#organization:checked) .group-label {
+    display: inline;
+}
+
+/* Text fields and submit button */
+.account-box form > input, .account-box button {
+    box-sizing: border-box;
+    width: 100%;
+    font: inherit;
+    padding: 10px;
+    border: 1px solid var(--account-green);
+    border-radius: 6px;
+}
+
+.account-box button {
+    margin: 22px 0 12px;
+    background-color: var(--account-green);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.account-box button:hover {
+    background-color: #1e422f;
+}
+
+.account-box a {
+    color: var(--account-green);
+    font-weight: bold;
+}
+
+/* Keyboard focus and feedback */
+.account-page :focus {
+    outline: 3px solid #ad511a;
+    outline-offset: 3px;
+}
+
+.account-page header a:focus, .account-page footer a:focus {
+    outline-color: white;
+}
+
+#account-result {
+    overflow-wrap: anywhere;
+    color: var(--account-green);
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+#account-result.error {
+    color: #92261f;
+}
+
+/* Tablet and desktop navigation */
+@media (min-width: 640px) {
+    .account-box {
+        padding: 32px;
+    }
+
+    .account-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .account-bar nav {
+        gap: 22px;
+    }
+}
