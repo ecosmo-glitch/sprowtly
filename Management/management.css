@@ -1,0 +1,230 @@
+
+:root {
+    --primary-color: #315B43;
+    --secondary-color: #E2EBD4;
+    --background-color: #FAF8EF;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--primary-color);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: var(--primary-color);
+    padding: 15px;
+    color: white;
+}
+
+.logo {
+    font-size: 28px;
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+header {
+    padding: 25px;
+    text-align: center;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #53734C;
+}
+
+.delete, .decline {
+    background-color: #A94442;
+}
+
+.tab-content {
+    padding: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* so all the tabs content is hidden by default, and only the active tab's content is shown */
+
+[hidden] {
+    display: none !important;
+}
+
+form {
+    background-color: var(--secondary-color);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #CCCCCC;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* some input types like checkboxes and radio buttons don't need to be full width, so we can override the width for those specifically. */
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+/* This makes all the form fields consistent and places the labels above their corresponding inputs.
+
+The checkbox rule prevents attendance checkboxes from stretching across the entire table. */
+
+.table-container {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #DDDDDD;
+}
+
+th {
+    background-color: var(--secondary-color);
+}
+
+td button {
+    margin: 3px;
+}
+
+tr:hover {
+    background-color: #F4F6F0;
+}
+
+/* Explanation: Tables keep the nonprofit's records organized. The overflow-x: auto property allows users to scroll horizontally if the table is too wide for their phone. */
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    flex: 1 1 220px;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.accepted {
+    color: green;
+}
+
+.pending {
+    color: #946200;
+}
+
+.declined {
+    color: #A94442;
+}
+
+/* Explanation: We are reusing the same card design from your other pages.
+
+flex: 1 1 220px allows cards to grow, shrink, and wrap depending on the available space. */
+
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+
+
+
+@media (max-width: 767px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    .tab-content {
+        padding: 15px;
+    }
+
+    th, td {
+        padding: 10px;
+    }
+}
+/* Explanation: The media query adjusts the layout for smaller screens. The cards and navigation stack vertically instead of being squeezed horizontally. */
+
+@media (min-width: 1024px) {
+
+}

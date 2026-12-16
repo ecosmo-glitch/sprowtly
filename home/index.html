@@ -2,13 +2,95 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="description" content="About Phoebe">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Explore</title>
-
-        <link rel="stylesheet" href="./global.css" type="text/css">
+        <title>Sprowtly | Home</title>
+        <link rel="stylesheet" href="global.css">
     </head>
-    <body>
-        
+    <body class="sprowtly-home" id="home">
+        <!-- Header and navigation -->
+        <header>
+            <div class="home-bar">
+                <a href="#home" class="home-logo">Sprowtly</a>
+                <nav>
+                    <a href="#home" aria-current="page">Home</a>
+                    <a href="#about">About</a>
+                    <!-- Match these filenames to the team's account pages. -->
+                    <a href="login.html">Log In</a>
+                    <a href="register.html">Register</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <!-- Introduction -->
+            <section class="home-banner">
+                <h1>Every change begins with a seed.</h1>
+                <p>Growing stronger communities, one volunteer at a time.</p>
+            </section>
+
+            <div class="home-content">
+                <!-- Mission and decorative plant -->
+                <section id="about">
+                    <div class="home-plant" aria-hidden="true">
+                        <div class="home-stem"></div>
+                        <div class="home-leaf-left"></div>
+                        <div class="home-leaf-right"></div>
+                        <div class="home-pot"></div>
+                    </div>
+                    <div>
+                        <h2>Our Mission</h2>
+                        <p>Sprowtly connects volunteers with local nonprofits. We make it easier to find service opportunities, organize events, and track volunteer hours.</p>
+                        <p>We believe small acts of kindness can grow into meaningful change.</p>
+                    </div>
+                </section>
+
+                <!-- Benefits -->
+                <section>
+                    <h2>Why Sprowtly?</h2>
+                    <div class="home-row">
+                        <article>
+                            <h3>Connect</h3>
+                            <p>Bring volunteers and nonprofits together.</p>
+                        </article>
+                        <article>
+                            <h3>Organize</h3>
+                            <p>Keep track of shifts and sign-ups.</p>
+                        </article>
+                        <article>
+                            <h3>Grow</h3>
+                            <p>See how service hours add up.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Who can use Sprowtly -->
+                <div class="home-row home-roles">
+                    <article>
+                        <h2>For Volunteers</h2>
+                        <p>Discover opportunities and track service hours.</p>
+                    </article>
+                    <article>
+                        <h2>For Nonprofits</h2>
+                        <p>Recruit volunteers and organize events.</p>
+                    </article>
+                </div>
+
+                <!-- Replace these labels with your team members' names. -->
+                <section>
+                    <h2>Meet Our Team</h2>
+                    <div class="home-row">
+                        <p>Team Member 1</p>
+                        <p>Team Member 2</p>
+                        <p>Team Member 3</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Sprowtly</p>
+            <a href="#home">Back to top</a>
+        </footer>
     </body>
 </html>
