@@ -88,7 +88,16 @@ document.addEventListener("DOMContentLoaded", function () {
             const user = { name: account.name, role: role, email: email };
             sessionStorage.setItem("sprowtly-user", JSON.stringify(user));
             form.reset();
-            showAccount(user);
+            if (role === "Volunteer") {
+
+                window.location.href = "../explore.volunteer/explore.html";
+
+            } else if (role === "Nonprofit") {
+
+                window.location.href = "../Dashboard/dashboard.html";
+
+            }
+
         } catch (error) {
             message("Unable to access this account. Check your browser storage settings.", true);
         } finally {
