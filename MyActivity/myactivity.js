@@ -149,7 +149,7 @@ function updateGrowth() {
 
     let progressText = document.getElementById("progressText");
 
-    plant.src = "plant.png";
+    plant.src = "../images/myactivity/plant.png";
 
     growthBar.value = Math.min(totalHours, 50);
 

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="About Phoebe">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Explore Opportunities (Volunteer)</title>
+
+        <link rel="stylesheet" href="./explore.css" type="text/css">
+        <script src="./explore.js" defer></script>
+    </head>
+    <body>
+        <!-- SECTION 1: Navigation -->
+
+        <nav>
+
+            <h1 class="logo">🌱 Sprowtly</h1>
+
+            <a href="explore.html">Explore</a>
+
+            <a href="../MyActivity/myactivity.html">
+                My Activity
+            </a>
+
+            <a href="../home/home.html">Log Out</a>
+
+        </nav>
+
+
+        <!-- SECTION 2: Header -->
+
+        <header>
+
+            <h1>The Garden</h1>
+
+            <p>Find opportunities. Make a difference. Grow together.</p>
+
+        </header>
+
+
+        <!-- SECTION 3: Search and Filters -->
+
+        <section class="filters">
+
+            <div>
+
+                <label for="search">Search Opportunities</label>
+
+                <input type="text"
+                    id="search"
+                    placeholder="Search opportunities..."
+                    oninput="displayPosts()">
+
+            </div>
+
+            <div>
+
+                <label for="category">Category</label>
+
+                <select id="category" onchange="displayPosts()">
+
+                    <option value="all">All Categories</option>
+
+                    <option value="Environment">Environment</option>
+
+                    <option value="Community">Community</option>
+
+                    <option value="Animals">Animals</option>
+
+                    <option value="Education">Education</option>
+
+                    <option value="Other">Other</option>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label for="availability">Availability</label>
+
+                <select id="availability" onchange="displayPosts()">
+
+                    <option value="all">All Opportunities</option>
+
+                    <option value="open">Available Spots</option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 4: Community Feed -->
+
+        <main>
+
+            <div class="section-heading">
+
+                <h2>Explore Opportunities</h2>
+
+                <p id="resultCount">0 opportunities found</p>
+
+            </div>
+
+            <div id="postList" class="feed">
+
+                <p>No opportunities available yet.</p>
+
+            </div>
+
+        </main>
+
+
+        <!-- SECTION 5: Opportunity Details Popup -->
+
+        <div id="detailsPopup" class="popup" hidden>
+
+            <div class="popup-content">
+
+                <button class="close" onclick="closeDetails()">
+                    Close
+                </button>
+
+                <h2 id="detailName">Opportunity Name</h2>
+
+                <p id="detailCategory"></p>
+
+                <p id="detailDate"></p>
+
+                <p id="detailTime"></p>
+
+                <p id="detailLocation"></p>
+
+                <p id="detailCapacity"></p>
+
+                <hr>
+
+                <h3>About This Opportunity</h3>
+
+                <p id="detailDescription"></p>
+
+                <button id="applyButton">
+                    Apply Now
+                </button>
+
+                <p id="applicationMessage" role="status"></p>
+
+            </div>
+
+        </div>
+        <!-- SECTION 6: Footer -->
+
+        <footer>
+
+            <p>&copy; 2026 Sprowtly</p>
+
+        </footer>
+    </body>
+</html>

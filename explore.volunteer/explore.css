@@ -1,0 +1,375 @@
+/* SECTION 1: Colors and general styling */
+
+:root {
+    --primary-color: #315B43;
+    --secondary-color: #E2EBD4;
+    --background-color: #FAF8EF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--primary-color);
+}
+
+
+/* SECTION 2: Navigation */
+
+nav {
+    background-color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 15px;
+    color: white;
+}
+
+.logo {
+    font-size: 28px;
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* SECTION 3: The Garden header */
+
+header {
+    background-color: var(--secondary-color);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin: 10px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+
+/* SECTION 4: Search and filters */
+
+.filters {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+.filters div {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #CCCCCC;
+    border-radius: 5px;
+    background-color: white;
+    color: var(--primary-color);
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--primary-color);
+}
+
+
+/* SECTION 5: Main content */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+    min-height: 400px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+#resultCount {
+    font-size: 14px;
+    color: #53734C;
+}
+
+
+/* SECTION 6: Community feed */
+
+.feed {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.post-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px #00000015;
+    display: flex;
+    flex-direction: column;
+}
+
+.post-card:hover {
+    box-shadow: 0 5px 12px #00000025;
+}
+
+
+/* SECTION 7: Opportunity category icons */
+
+.post-image {
+    background-color: var(--secondary-color);
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+.post-content {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.post-content h3 {
+    margin-top: 10px;
+    font-size: 21px;
+}
+
+.post-content p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.category {
+    background-color: var(--secondary-color);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    align-self: flex-start;
+}
+
+
+/* SECTION 8: Volunteer availability */
+
+.capacity {
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+progress {
+    width: 100%;
+    height: 15px;
+    accent-color: var(--primary-color);
+}
+
+.available {
+    color: #315B43;
+    font-weight: bold;
+}
+
+.full {
+    color: #A94442;
+    font-weight: bold;
+}
+
+
+/* SECTION 9: Buttons */
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #53734C;
+}
+
+button:focus-visible {
+    outline: 3px solid #B58B45;
+    outline-offset: 3px;
+}
+
+.post-card button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+button:disabled {
+    background-color: #DDDDDD;
+    color: #555555;
+    cursor: not-allowed;
+}
+
+
+/* SECTION 10: Opportunity details popup */
+
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.popup-content {
+    background-color: white;
+    width: 550px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.popup-content h2 {
+    margin-top: 45px;
+}
+
+.popup-content p {
+    line-height: 1.6;
+}
+
+.close {
+    float: right;
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.close:hover {
+    background-color: #CBD9BB;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #DDDDDD;
+    margin: 20px 0;
+}
+
+#applyButton {
+    width: 100%;
+    margin-top: 15px;
+}
+
+#applicationMessage {
+    text-align: center;
+    font-weight: bold;
+}
+
+
+/* SECTION 11: Empty results */
+
+.empty-message {
+    grid-column: 1 / -1;
+    background-color: white;
+    text-align: center;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+
+/* SECTION 12: Footer */
+
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+
+/* SECTION 13: Screen responsiveness */
+
+@media (max-width: 900px) {
+
+    .feed {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .filters {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .feed {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .popup-content {
+        padding: 20px;
+    }
+}
+
+
+@media (max-width: 767px) {
+
+}
+
+@media (min-width: 1024px) {
+
+}
