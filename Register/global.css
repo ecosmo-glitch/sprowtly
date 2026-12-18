@@ -58,6 +58,21 @@
     text-decoration: underline;
 }
 
+/* Underlines links when the user hovers over them. */
+
+.account-page a:hover {
+    text-decoration: underline;
+}
+
+/* Highlights the current navigation page in gold. */
+
+.account-bar nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: #e8b975;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 7px;
+}
+
 .account-page p, .account-page h1 {
     margin: 0;
 }

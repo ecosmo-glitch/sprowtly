@@ -1,38 +1,69 @@
 
- // SECTION 1: Load saved information
+// 1. Load saved information
+
+// Retrieves information from localStorage.
+// Empty arrays are used when no information has been saved.
 
 let posts = JSON.parse(localStorage.getItem("posts")) || [];
 let applications = JSON.parse(localStorage.getItem("applications")) || [];
 let volunteers = JSON.parse(localStorage.getItem("volunteers")) || [];
 let attendance = JSON.parse(localStorage.getItem("attendance")) || [];
 
+
+// 2. Post editing and image variables
+
+// Stores the ID of the post currently being edited.
+
 let editingId = null;
 
+// Stores the uploaded image as text.
 
-// SECTION 2: Save information
+let selectedImage = "";
+
+// Prevents saving while an image is still loading.
+
+let imageLoading = false;
+
+
+// 3. Save information
+
+// Converts the arrays into JSON so the browser
+// can store them in localStorage.
 
 function saveData() {
 
-    localStorage.setItem("posts", JSON.stringify(posts));
+    try {
 
-    localStorage.setItem("applications", JSON.stringify(applications));
+        localStorage.setItem("posts", JSON.stringify(posts));
+        localStorage.setItem("applications", JSON.stringify(applications));
+        localStorage.setItem("volunteers", JSON.stringify(volunteers));
+        localStorage.setItem("attendance", JSON.stringify(attendance));
 
-    localStorage.setItem("volunteers", JSON.stringify(volunteers));
+        return true;
 
-    localStorage.setItem("attendance", JSON.stringify(attendance));
+    } catch (error) {
+
+        alert("Unable to save information. Browser storage may be full.");
+
+        return false;
+
+    }
 
 }
 
 
-// SECTION 3: Switch between tabs
+// 4. Switch between management tabs
+
+// Hides every section before displaying
+// the section selected by the user.
 
 function showTab(tabName) {
 
-    let tabs = document.querySelectorAll(".tab-content");
+    let sections = document.querySelectorAll(".tab-content");
 
-    for (let i = 0; i < tabs.length; i++) {
+    for (let i = 0; i < sections.length; i++) {
 
-        tabs[i].hidden = true;
+        sections[i].hidden = true;
 
     }
 
@@ -41,7 +72,10 @@ function showTab(tabName) {
 }
 
 
-// SECTION 4: Safely display text
+// 5. Safely display user-entered text
+
+// Prevents user-entered HTML from being interpreted
+// as actual website code.
 
 function safeText(value) {
 
@@ -54,15 +88,47 @@ function safeText(value) {
 }
 
 
-// SECTION 5: Open and close the post form
+// 6. Reset the uploaded image
+
+// Clears the previous image and its preview
+// when creating or finishing a post.
+
+function resetImage() {
+
+    selectedImage = "";
+
+    document.getElementById("postImage").value = "";
+
+    document.getElementById("imagePreview").hidden = true;
+
+    document.getElementById("imagePreview").removeAttribute("src");
+
+    document.getElementById("imageMessage").textContent = "";
+
+}
+
+
+// 7. Open and close the Create Post form
 
 function toggleForm() {
+
+    // Prevents resetting the form during an image upload.
+
+    if (imageLoading) {
+
+        alert("Please wait for your image to finish loading.");
+
+        return;
+
+    }
 
     let form = document.getElementById("postForm");
 
     if (form.hidden === true) {
 
         form.reset();
+
+        resetImage();
 
         editingId = null;
 
@@ -74,15 +140,146 @@ function toggleForm() {
 
         editingId = null;
 
+        resetImage();
+
     }
+
 }
 
 
-// SECTION 6: Create or save a post
+// 8. Upload and preview an image
+
+// Validates the selected image before converting it
+// into a format that can be saved in localStorage.
+
+function previewImage() {
+
+    let imageInput = document.getElementById("postImage");
+
+    let preview = document.getElementById("imagePreview");
+
+    let message = document.getElementById("imageMessage");
+
+    let file = imageInput.files[0];
+
+    message.textContent = "";
+
+    // Stops if the user did not select a file.
+
+    if (!file) {
+
+        return;
+
+    }
+
+    // Only accepts supported image formats.
+
+    if (file.type !== "image/jpeg" &&
+        file.type !== "image/png" &&
+        file.type !== "image/webp") {
+
+        message.textContent = "Please select a JPG, PNG or WebP image.";
+
+        imageInput.value = "";
+
+        return;
+
+    }
+
+    // Limits images to 500 KB to conserve browser storage.
+
+    if (file.size > 500 * 1024) {
+
+        message.textContent = "Your image must be 500 KB or smaller.";
+
+        imageInput.value = "";
+
+        return;
+
+    }
+
+    // FileReader converts the selected image into text.
+
+    let reader = new FileReader();
+
+    imageLoading = true;
+
+    imageInput.disabled = true;
+
+    // Runs when the browser finishes reading the file.
+
+    reader.onload = function () {
+
+        // Checks whether the selected file is a readable image.
+
+        let testImage = new Image();
+
+        testImage.onload = function () {
+
+            selectedImage = reader.result;
+
+            preview.src = selectedImage;
+
+            preview.hidden = false;
+
+            imageLoading = false;
+
+            imageInput.disabled = false;
+
+        };
+
+        testImage.onerror = function () {
+
+            message.textContent = "This file is not a readable image.";
+
+            imageLoading = false;
+
+            imageInput.disabled = false;
+
+            imageInput.value = "";
+
+        };
+
+        testImage.src = reader.result;
+
+    };
+
+    // Handles errors that occur while reading the file.
+
+    reader.onerror = function () {
+
+        message.textContent = "Unable to read this image.";
+
+        imageLoading = false;
+
+        imageInput.disabled = false;
+
+        imageInput.value = "";
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+
+// 9. Create or update an opportunity
 
 function savePost(event) {
 
+    // Prevents the form from refreshing the page.
+
     event.preventDefault();
+
+    if (imageLoading) {
+
+        alert("Please wait for your image to finish loading.");
+
+        return;
+
+    }
+
+    // Retrieves the information entered into the form.
 
     let name = document.getElementById("eventName").value.trim();
 
@@ -98,26 +295,20 @@ function savePost(event) {
 
     let description = document.getElementById("description").value.trim();
 
+    // Checks that all required information was entered.
 
-    // Check that information is valid
+    if (name === "" || location === "" ||
+        description === "" || date === "" || time === "") {
 
-    if (name === "" || location === "" || description === "") {
-
-        alert("Please complete all fields.");
-
-        return;
-
-    }
-
-    if (date === "" || time === "") {
-
-        alert("Please enter a date and time.");
+        alert("Please complete all required fields.");
 
         return;
 
     }
 
-    if (capacity < 1 || Number.isInteger(capacity) === false) {
+    // Capacity must be a positive whole number.
+
+    if (!Number.isInteger(capacity) || capacity < 1) {
 
         alert("Capacity must be a positive whole number.");
 
@@ -125,22 +316,23 @@ function savePost(event) {
 
     }
 
+    // Prevents capacity from being reduced below
+    // the number of accepted volunteers.
 
-    // Check existing accepted volunteers
-
-    let accepted = 0;
+    let acceptedCount = 0;
 
     for (let i = 0; i < applications.length; i++) {
 
         if (applications[i].postId === editingId &&
             applications[i].status === "Accepted") {
 
-            accepted++;
+            acceptedCount++;
 
         }
+
     }
 
-    if (capacity < accepted) {
+    if (capacity < acceptedCount) {
 
         alert("Capacity cannot be lower than the number of accepted volunteers.");
 
@@ -148,8 +340,8 @@ function savePost(event) {
 
     }
 
-
-    // Assign an ID to the post
+    // Creates an ID for new posts.
+    // Existing posts keep their original ID.
 
     let postId = Date.now();
 
@@ -159,8 +351,7 @@ function savePost(event) {
 
     }
 
-
-    // Create the post object
+    // Stores all opportunity information in one object.
 
     let post = {
 
@@ -171,12 +362,16 @@ function savePost(event) {
         time: time,
         location: location,
         capacity: capacity,
-        description: description
+        description: description,
+        image: selectedImage
 
     };
 
+    // Keeps a backup in case saving fails.
 
-    // Save a new post or update an existing post
+    let previousPosts = posts.slice();
+
+    // Adds a new post or replaces an existing post.
 
     if (editingId === null) {
 
@@ -190,11 +385,25 @@ function savePost(event) {
 
                 posts[i] = post;
 
+                break;
+
             }
+
         }
+
     }
 
-    saveData();
+    // Restores the previous information if storage is full.
+
+    if (saveData() === false) {
+
+        posts = previousPosts;
+
+        return;
+
+    }
+
+    // Resets the form after successfully saving.
 
     document.getElementById("postForm").reset();
 
@@ -202,14 +411,18 @@ function savePost(event) {
 
     editingId = null;
 
+    resetImage();
+
     refreshPage();
 
 }
 
+// Runs savePost when the form is submitted.
+
 document.getElementById("postForm").onsubmit = savePost;
 
 
-// SECTION 7: Display opportunity posts
+// 10. Display all opportunity posts
 
 function displayPosts() {
 
@@ -221,11 +434,33 @@ function displayPosts() {
 
         let post = posts[i];
 
+        // Displays the uploaded image or a plant emoji
+        // if the opportunity does not have an image.
+
+        let postImage = "🌱";
+
+        if (post.image &&
+            /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(post.image)) {
+
+            postImage = `<img src="${post.image}" alt="Opportunity photo">`;
+
+        }
+
         postList.innerHTML += `
 
             <tr>
 
-                <td>${safeText(post.name)}</td>
+                <td>
+                    <div class="post-info">
+                        
+                        <div class="post-tumbnail">
+                            ${postImage}
+                        </div>
+
+                        <span>${safeText(post.name)}</span>
+                        
+                    </div>
+                </td>
 
                 <td>${safeText(post.date)}</td>
 
@@ -238,7 +473,7 @@ function displayPosts() {
                     </button>
 
                     <button class="delete"
-                        onclick="deletePost(${post.id})">
+                            onclick="deletePost(${post.id})">
                         Delete
                     </button>
 
@@ -247,23 +482,39 @@ function displayPosts() {
             </tr>
 
         `;
+
     }
+
+    // Displays a helpful message when no posts exist.
 
     if (posts.length === 0) {
 
         postList.innerHTML = `
+
             <tr>
-                <td colspan="4">No opportunities yet.</td>
+                <td colspan="4">
+                    No opportunities have been created yet.
+                </td>
             </tr>
+
         `;
 
     }
+
 }
 
 
-// SECTION 8: Edit a post
+// 11. Edit an existing opportunity
 
 function editPost(id) {
+
+    if (imageLoading) {
+
+        alert("Please wait for your image to finish loading.");
+
+        return;
+
+    }
 
     for (let i = 0; i < posts.length; i++) {
 
@@ -272,6 +523,8 @@ function editPost(id) {
             let post = posts[i];
 
             editingId = id;
+
+            // Fills the form with the existing information.
 
             document.getElementById("eventName").value = post.name;
 
@@ -287,32 +540,60 @@ function editPost(id) {
 
             document.getElementById("description").value = post.description;
 
+            // Restores the previously uploaded image.
+
+            resetImage();
+
+            selectedImage = post.image || "";
+
+            let preview = document.getElementById("imagePreview");
+
+            if (selectedImage !== "") {
+
+                preview.src = selectedImage;
+
+                preview.hidden = false;
+
+            }
+
             document.getElementById("postForm").hidden = false;
 
+            break;
+
         }
+
     }
+
 }
 
 
-// SECTION 9: Delete a post
+// 12. Delete an opportunity
 
 function deletePost(id) {
 
-    // Protect existing application records
+    if (imageLoading) {
+
+        alert("Please wait for your image to finish loading.");
+
+        return;
+
+    }
+
+    // Protects opportunities that have applications.
 
     for (let i = 0; i < applications.length; i++) {
 
         if (applications[i].postId === id) {
 
-            alert("This opportunity has applications and cannot be deleted.");
+            alert("This opportunity cannot be deleted because it has applications.");
 
             return;
 
         }
+
     }
 
-
-    // Protect attendance records
+    // Protects existing attendance records.
 
     for (let i = 0; i < attendance.length; i++) {
 
@@ -323,43 +604,57 @@ function deletePost(id) {
             return;
 
         }
+
     }
 
+    // Asks the user to confirm before deleting.
 
-    let answer = confirm("Are you sure you want to delete this opportunity?");
+    if (!confirm("Are you sure you want to delete this opportunity?")) {
 
-    if (answer === true) {
+        return;
 
-        for (let i = 0; i < posts.length; i++) {
+    }
 
-            if (posts[i].id === id) {
+    let previousPosts = posts.slice();
 
-                posts.splice(i, 1);
+    for (let i = 0; i < posts.length; i++) {
 
-                break;
+        if (posts[i].id === id) {
 
-            }
-        }
+            posts.splice(i, 1);
 
-        if (editingId === id) {
-
-            editingId = null;
-
-            document.getElementById("postForm").reset();
-
-            document.getElementById("postForm").hidden = true;
+            break;
 
         }
 
-        saveData();
+    }
 
-        refreshPage();
+    if (saveData() === false) {
+
+        posts = previousPosts;
+
+        return;
 
     }
+
+    if (editingId === id) {
+
+        editingId = null;
+
+        document.getElementById("postForm").reset();
+
+        document.getElementById("postForm").hidden = true;
+
+        resetImage();
+
+    }
+
+    refreshPage();
+
 }
 
 
-// SECTION 10: Display applications
+// 13. Display volunteer applications
 
 function displayApplications() {
 
@@ -371,33 +666,41 @@ function displayApplications() {
 
         let app = applications[i];
 
-        let eventName = "Unknown Opportunity";
+        let postName = "Unknown Opportunity";
+
+        // Finds the opportunity connected to the application.
 
         for (let j = 0; j < posts.length; j++) {
 
             if (posts[j].id === app.postId) {
 
-                eventName = posts[j].name;
+                postName = posts[j].name;
+
+                break;
 
             }
+
         }
 
-        let buttons = "Reviewed";
+        let actions = "Reviewed";
+
+        // Only pending applications can be reviewed.
 
         if (app.status === "Pending") {
 
-            buttons = `
+            actions = `
 
                 <button onclick="updateApplication(${app.id}, 'Accepted')">
                     Accept
                 </button>
 
                 <button class="decline"
-                    onclick="updateApplication(${app.id}, 'Declined')">
+                        onclick="updateApplication(${app.id}, 'Declined')">
                     Decline
                 </button>
 
             `;
+
         }
 
         applicationList.innerHTML += `
@@ -406,44 +709,50 @@ function displayApplications() {
 
                 <td>${safeText(app.name)}</td>
 
-                <td>${safeText(eventName)}</td>
+                <td>${safeText(postName)}</td>
 
                 <td>${safeText(app.status)}</td>
 
-                <td>${buttons}</td>
+                <td>${actions}</td>
 
             </tr>
 
         `;
+
     }
 
     if (applications.length === 0) {
 
         applicationList.innerHTML = `
+
             <tr>
                 <td colspan="4">No applications yet.</td>
             </tr>
+
         `;
 
     }
+
 }
 
 
-// SECTION 11: Accept or decline applications
+// 14. Accept or decline an application
 
 function updateApplication(id, status) {
+
+    if (status !== "Accepted" && status !== "Declined") {
+
+        return;
+
+    }
 
     for (let i = 0; i < applications.length; i++) {
 
         let app = applications[i];
 
-        if (app.id === id) {
+        if (app.id === id && app.status === "Pending") {
 
-            if (app.status !== "Pending") {
-
-                return;
-
-            }
+            // Checks available capacity before accepting.
 
             if (status === "Accepted") {
 
@@ -451,20 +760,17 @@ function updateApplication(id, status) {
 
                 let accepted = 0;
 
-
-                // Find the opportunity capacity
-
                 for (let j = 0; j < posts.length; j++) {
 
                     if (posts[j].id === app.postId) {
 
                         capacity = posts[j].capacity;
 
+                        break;
+
                     }
+
                 }
-
-
-                // Count accepted volunteers
 
                 for (let j = 0; j < applications.length; j++) {
 
@@ -474,34 +780,41 @@ function updateApplication(id, status) {
                         accepted++;
 
                     }
+
                 }
-
-
-                // Prevent overbooking
 
                 if (accepted >= capacity) {
 
-                    alert("This opportunity is full or unavailable.");
+                    alert("This opportunity is already full.");
 
                     return;
 
                 }
+
             }
 
             app.status = status;
 
-            saveData();
+            if (saveData() === false) {
+
+                app.status = "Pending";
+
+                return;
+
+            }
 
             refreshPage();
 
             return;
 
         }
+
     }
+
 }
 
 
-// SECTION 12: Display and search volunteers
+// 15. Display and search volunteers
 
 function displayVolunteers() {
 
@@ -511,48 +824,52 @@ function displayVolunteers() {
 
     volunteerList.innerHTML = "";
 
-    let matches = 0;
+    let found = false;
 
     for (let i = 0; i < volunteers.length; i++) {
 
         let volunteer = volunteers[i];
 
-        let name = volunteer.name.toLowerCase();
+        let name = volunteer.name || "";
 
         let skills = volunteer.skills || "";
 
-        if (name.includes(search) ||
-            skills.toLowerCase().includes(search)) {
+        // Compares the search with names and skills.
 
-            matches++;
+        let searchableText = (name + " " + skills).toLowerCase();
+
+        if (searchableText.includes(search)) {
+
+            found = true;
 
             volunteerList.innerHTML += `
 
                 <div class="card">
 
-                    <h3>${safeText(volunteer.name)}</h3>
+                    <h3>${safeText(name)}</h3>
 
-                    <p>Email: ${safeText(volunteer.email)}</p>
+                    <p>${safeText(volunteer.email || "")}</p>
 
                     <p>Skills: ${safeText(skills)}</p>
 
                 </div>
 
             `;
+
         }
-    }
-
-    if (matches === 0) {
-
-        volunteerList.innerHTML = `
-            <p>No matching volunteers found.</p>
-        `;
 
     }
+
+    if (found === false) {
+
+        volunteerList.innerHTML = "<p>No volunteers found.</p>";
+
+    }
+
 }
 
 
-// SECTION 13: Display the schedule
+// 16. Display the opportunity schedule
 
 function displaySchedule() {
 
@@ -562,16 +879,18 @@ function displaySchedule() {
 
     scheduleList.innerHTML = "";
 
-    let matches = 0;
+    let found = false;
 
     for (let i = 0; i < posts.length; i++) {
 
         let post = posts[i];
 
-        if (selectedDate === "" ||
-            selectedDate === post.date) {
+        // Displays all opportunities or only those
+        // matching the selected date.
 
-            matches++;
+        if (selectedDate === "" || post.date === selectedDate) {
+
+            found = true;
 
             scheduleList.innerHTML += `
 
@@ -588,20 +907,21 @@ function displaySchedule() {
                 </div>
 
             `;
+
         }
-    }
-
-    if (matches === 0) {
-
-        scheduleList.innerHTML = `
-            <p>No scheduled opportunities found.</p>
-        `;
 
     }
+
+    if (found === false) {
+
+        scheduleList.innerHTML = "<p>No scheduled opportunities found.</p>";
+
+    }
+
 }
 
 
-// SECTION 14: Clear the schedule filter
+// 17. Clear the schedule filter
 
 function clearScheduleFilter() {
 
@@ -612,17 +932,15 @@ function clearScheduleFilter() {
 }
 
 
-// SECTION 15: Attendance opportunity dropdown
+// 18. Load opportunities into the attendance menu
 
 function loadAttendanceEvents() {
 
-    let select = document.getElementById("attendanceEvent");
+    let eventMenu = document.getElementById("attendanceEvent");
 
-    let previousSelection = select.value;
+    let previousSelection = eventMenu.value;
 
-    select.innerHTML = `
-        <option value="">Select an Opportunity</option>
-    `;
+    eventMenu.innerHTML = '<option value="">Select an opportunity</option>';
 
     for (let i = 0; i < posts.length; i++) {
 
@@ -632,18 +950,18 @@ function loadAttendanceEvents() {
 
         option.textContent = posts[i].name;
 
-        select.appendChild(option);
+        eventMenu.appendChild(option);
 
     }
 
-    select.value = previousSelection;
+    eventMenu.value = previousSelection;
 
     displayAttendance();
 
 }
 
 
-// SECTION 16: Display attendance
+// 19. Display attendance records
 
 function displayAttendance() {
 
@@ -655,36 +973,40 @@ function displayAttendance() {
 
     document.getElementById("attendanceMessage").textContent = "";
 
-    let matches = 0;
+    let found = false;
 
     for (let i = 0; i < applications.length; i++) {
 
         let app = applications[i];
 
-        if (app.postId === eventId &&
-            app.status === "Accepted") {
+        // Only accepted volunteers appear in attendance.
 
-            matches++;
+        if (app.postId === eventId && app.status === "Accepted") {
+
+            found = true;
 
             let checked = "";
 
             let hours = 0;
 
-
-            // Retrieve previously saved attendance
+            // Restores previously saved attendance information.
 
             for (let j = 0; j < attendance.length; j++) {
 
                 if (attendance[j].applicationId === app.id) {
-
-                    hours = attendance[j].hours;
 
                     if (attendance[j].present === true) {
 
                         checked = "checked";
 
                     }
+
+                    hours = attendance[j].hours;
+
+                    break;
+
                 }
+
             }
 
             attendanceList.innerHTML += `
@@ -696,51 +1018,62 @@ function displayAttendance() {
                     <td>
 
                         <input type="checkbox"
-                            id="present${app.id}"
-                            ${checked}>
+                               id="present${app.id}"
+                               aria-label="Present: ${safeText(app.name).replace(/"/g, "&quot;")}"
+                               ${checked}>
 
                     </td>
 
                     <td>
 
                         <input type="number"
-                            id="hours${app.id}"
-                            min="0"
-                            max="24"
-                            step="0.5"
-                            value="${hours}">
+                               id="hours${app.id}"
+                               min="0"
+                               max="24"
+                               step="0.5"
+                               aria-label="Service hours"
+                               value="${Number(hours)}">
 
                     </td>
 
                 </tr>
 
             `;
+
         }
+
     }
 
-    if (matches === 0) {
+    if (found === false) {
 
         attendanceList.innerHTML = `
+
             <tr>
                 <td colspan="3">
                     No accepted volunteers for this opportunity.
                 </td>
             </tr>
+
         `;
 
     }
+
 }
 
 
-// SECTION 17: Save attendance and service hours
+// 20. Save attendance and verified service hours
 
 function saveAttendance() {
 
     let eventId = Number(document.getElementById("attendanceEvent").value);
 
+    let message = document.getElementById("attendanceMessage");
+
+    message.textContent = "";
+
     if (eventId === 0) {
 
-        alert("Please select an opportunity.");
+        message.textContent = "Please select an opportunity.";
 
         return;
 
@@ -752,15 +1085,13 @@ function saveAttendance() {
 
         let app = applications[i];
 
-        if (app.postId === eventId &&
-            app.status === "Accepted") {
+        if (app.postId === eventId && app.status === "Accepted") {
 
             let present = document.getElementById(`present${app.id}`).checked;
 
             let hours = Number(document.getElementById(`hours${app.id}`).value);
 
-
-            // Validate service hours
+            // Absent volunteers receive no service hours.
 
             if (present === false) {
 
@@ -768,25 +1099,26 @@ function saveAttendance() {
 
             }
 
-            if (Number.isFinite(hours) === false ||
-                hours < 0 || hours > 24) {
+            // Validates the number of service hours.
 
-                alert("Please enter valid service hours between 0 and 24.");
+            if (!Number.isFinite(hours) || hours < 0 || hours > 24) {
 
-                return;
-
-            }
-
-            if (present === true && hours === 0) {
-
-                alert("Present volunteers must have service hours.");
+                message.textContent = "Service hours must be between 0 and 24.";
 
                 return;
 
             }
 
+            if (present === true && hours <= 0) {
 
-            // Create an attendance record
+                message.textContent = "Present volunteers must receive service hours.";
+
+                return;
+
+            }
+
+            // Creates an attendance record connected
+            // to the volunteer and opportunity.
 
             let record = {
 
@@ -801,18 +1133,21 @@ function saveAttendance() {
             newRecords.push(record);
 
         }
+
     }
 
     if (newRecords.length === 0) {
 
-        alert("There are no accepted volunteers to record.");
+        message.textContent = "No attendance records to save.";
 
         return;
 
     }
 
+    let previousAttendance = attendance.slice();
 
-    // Remove old records for this opportunity
+    // Removes old attendance records for this opportunity
+    // to prevent service hours from being counted twice.
 
     for (let i = attendance.length - 1; i >= 0; i--) {
 
@@ -821,10 +1156,10 @@ function saveAttendance() {
             attendance.splice(i, 1);
 
         }
+
     }
 
-
-    // Add the updated records
+    // Adds the updated attendance records.
 
     for (let i = 0; i < newRecords.length; i++) {
 
@@ -832,15 +1167,26 @@ function saveAttendance() {
 
     }
 
-    saveData();
+    if (saveData() === false) {
 
-    document.getElementById("attendanceMessage").textContent =
-        "Attendance saved successfully!";
+        attendance = previousAttendance;
+
+        return;
+
+    }
+
+    message.textContent = "Attendance saved successfully!";
+
+    displayAttendance();
+
+    message.textContent = "Attendance saved successfully!";
 
 }
 
 
-// SECTION 18: Refresh the Management Center
+// 21. Refresh the Management Center
+
+// Updates all sections after information changes.
 
 function refreshPage() {
 
@@ -857,6 +1203,8 @@ function refreshPage() {
 }
 
 
-// SECTION 19: Start the program
+// 22. Initialize the page
+
+// Displays saved information when the page first opens.
 
 refreshPage();

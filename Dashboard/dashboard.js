@@ -350,7 +350,7 @@ function displayAttention() {
 
         <p>${pending} applications need review.</p>
 
-        <a class="btn" href="management.html">
+        <a class="btn" href="../Management/management.html">
             Manage Applications
         </a>
 

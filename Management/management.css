@@ -16,6 +16,8 @@ body {
     box-sizing: border-box;
 }
 
+/*Navigation bar styling*/
+
 nav {
     display: flex;
     align-items: center;
@@ -30,14 +32,28 @@ nav {
     margin: 0;
 }
 
-nav a {
+/* Keeps navigation links white, even after being visited. */
+nav a,
+nav a:visited {
     color: white;
     text-decoration: none;
 }
 
+/* Highlights the current page with a golden underline. */
+nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: #e8b975;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 7px;
+}
+
+/* Provides feedback when hovering over navigation links. */
 nav a:hover {
     text-decoration: underline;
+    text-underline-offset: 7px;
 }
+
+/* header styling for the page title */
 
 header {
     padding: 25px;
@@ -227,4 +243,86 @@ footer {
 
 @media (min-width: 1024px) {
 
+}
+
+/* Styles the uploaded image preview. */
+
+#imagePreview {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+/* Styles image error messages. */
+
+#imageMessage {
+    color: #a94442;
+    font-size: 14px;
+}
+
+/* Hides the preview when no image is selected. */
+
+#imagePreview[hidden] {
+    display: none;
+}
+
+/* Makes uploaded images fill the opportunity card. */
+
+.post-image {
+    overflow: hidden;
+}
+
+.post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Places the image beside the opportunity name. */
+
+.post-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Aligns the thumbnail and opportunity name. */
+
+.post-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Creates a small, rounded image container. */
+
+.post-thumbnail {
+    width: 100px;
+    height: 75px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #e2ebd4;
+}
+
+/* Keeps the image at a consistent size. */
+
+#postList img {
+    width: 100px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+/* Keeps table content vertically aligned. */
+
+#postList td {
+    vertical-align: middle;
+    padding: 15px;
 }

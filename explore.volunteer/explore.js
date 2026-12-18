@@ -4,7 +4,9 @@ let posts = JSON.parse(localStorage.getItem("posts")) || [];
 
 let applications = JSON.parse(localStorage.getItem("applications")) || [];
 
-let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+// Retrieves the currently logged-in volunteer.
+
+let currentUser = JSON.parse(sessionStorage.getItem("sprowtly-user"));
 
 let selectedPostId = null;
 

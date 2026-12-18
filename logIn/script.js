@@ -85,8 +85,20 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            const user = { name: account.name, role: role, email: email };
+            // Assigns a unique ID to each account so applications
+            // and service hours can be connected to the correct user.
+
+            const user = {
+                id: role + ":" + email,
+                name: account.name,
+                role: role,
+                email: email
+            };
+
+            // Saves the currently logged-in user.
+
             sessionStorage.setItem("sprowtly-user", JSON.stringify(user));
+
             form.reset();
             if (role === "Volunteer") {
 

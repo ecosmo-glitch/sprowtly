@@ -33,13 +33,25 @@ nav {
     margin: 0;
 }
 
-nav a {
+/* Keeps navigation links white, even after being visited. */
+nav a,
+nav a:visited {
     color: white;
     text-decoration: none;
 }
 
+/* Highlights the current page with a golden underline. */
+nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: #e8b975;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 7px;
+}
+
+/* Provides feedback when hovering over navigation links. */
 nav a:hover {
     text-decoration: underline;
+    text-underline-offset: 7px;
 }
 
 header {

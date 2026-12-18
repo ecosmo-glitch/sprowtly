@@ -16,7 +16,7 @@
 
             <a href="../Dashboard/dashboard.html">Dashboard</a>
 
-            <a href="../Management/management.html">Management</a>
+            <a href="../Management/management.html" aria-current="page">Management</a>
 
             <a href="../Login/login.html">Log Out</a>
 
@@ -97,6 +97,24 @@
 
                 <label for="description">Description</label>
                 <textarea id="description" required></textarea>
+
+                <!-- Allows nonprofits to select an optional image. -->
+
+                <label for="postImage">Opportunity Image (Optional)</label>
+
+                <input type="file" id="postImage"
+                    accept="image/png, image/jpeg, image/webp"
+                    onchange="previewImage()">
+
+                <small>JPG, PNG or WebP. Maximum size: 500 KB.</small>
+
+                <!-- Displays the selected image before publishing. -->
+
+                <img id="imagePreview"
+                    alt="Opportunity image preview"
+                    hidden>
+
+                <p id="imageMessage" role="status"></p>
 
                 <button type="submit">Save Post</button>
 

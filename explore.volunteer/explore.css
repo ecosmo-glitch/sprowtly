@@ -34,15 +34,28 @@ nav {
     margin: 0;
 }
 
-nav a {
+/* Keeps navigation links white. */
+nav a,
+nav a:visited {
     color: white;
     text-decoration: none;
 }
 
-nav a:hover {
+/* aria-current="page" tells a screen reader that Explore is the page the user is currently viewing.
+We also use that attribute in CSS: */
+/* Underlines only the current page. */
+nav a[aria-current="page"] {
     text-decoration: underline;
+    text-decoration-color: #e8b975;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 7px;
 }
 
+/* Underlines links when hovered over. */
+nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 7px;
+}
 
 /* SECTION 3: The Garden header */
 
