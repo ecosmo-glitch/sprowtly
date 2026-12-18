@@ -1,46 +1,93 @@
-/* Sprowtly home page colors */
+
+/* 1. Sprowtly Color Palette */
+
+/* CSS variables store reusable colors.
+   This allows us to change the website's color scheme
+   in one place instead of editing every section. */
+
 :root {
     --home-green: #305943;
     --home-sage: #e3ecd4;
     --home-cream: #faf9f0;
+    --home-gold: #e8b975;
+    --home-light-gold: #f2e1c3;
+    --home-white: #ffffff;
 }
 
-/* Page layout */
+
+/* 2. General Page Layout */
+
+/* Includes padding and borders in an element's total size.
+   This helps prevent elements from becoming too wide. */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Sets the default background, font, and text color
+   for the entire homepage. */
+
 .sprowtly-home {
     margin: 0;
     background-color: var(--home-cream);
     color: #171914;
     font-family: Arial, sans-serif;
     font-size: 18px;
-    line-height: 1.45;
-    text-align: center;
+    line-height: 1.6;
 }
 
-.home-bar, .home-content {
+/* Limits the content width on larger screens.
+   Auto margins horizontally center the content. */
+
+.home-bar,
+.home-content {
     width: 92%;
-    max-width: 900px;
+    max-width: 1200px;
     margin: auto;
 }
 
-.sprowtly-home h1, .sprowtly-home h2, .sprowtly-home h3 {
+/* Keeps all headings consistent throughout the page. */
+
+.sprowtly-home h1,
+.sprowtly-home h2,
+.sprowtly-home h3 {
     color: var(--home-green);
     line-height: 1.2;
     margin: 0 0 16px;
 }
 
+/* Removes the browser's default paragraph margins
+   so spacing can be controlled manually. */
+
 .sprowtly-home p {
     margin: 0;
 }
 
-.sprowtly-home section, .home-roles {
-    margin-bottom: 30px;
+/* Adds vertical space between the main sections
+   to prevent the page from looking crowded. */
+
+.home-content section {
+    margin: 60px 0;
 }
 
-/* Header and footer */
-.sprowtly-home header, .sprowtly-home footer {
+
+/* 3. Header and Navigation */
+
+/* Creates the dark green navigation bar. */
+
+.sprowtly-home header {
     background-color: var(--home-green);
     color: white;
     padding: 18px 0;
+}
+
+/* Flexbox places the logo and navigation beside each other.
+   Space-between pushes them toward opposite sides. */
+
+.home-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .home-logo {
@@ -48,137 +95,620 @@
     font-weight: bold;
 }
 
+/* Flex-wrap allows navigation links to move onto
+   another line when there is not enough space. */
+
 .home-bar nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 14px;
-}
-
-.sprowtly-home a {
-    color: white;
-    text-decoration: none;
-    display: inline-block;
-    padding: 6px 0;
-}
-
-.sprowtly-home a:hover, .sprowtly-home a:focus {
-    text-decoration: underline;
-}
-
-.sprowtly-home a:focus {
-    outline: 2px solid white;
-    outline-offset: 3px;
-}
-
-/* Introduction and mission */
-.home-banner {
-    background-color: var(--home-sage);
-    padding: 32px 16px;
-}
-
-.sprowtly-home #about {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     gap: 24px;
 }
 
-.sprowtly-home #about p {
-    margin-top: 10px;
+/* Removes the default blue color and underline
+   from navigation links. */
+
+.home-bar a {
+    color: white;
+    text-decoration: none;
 }
 
-/* Plant made with CSS shapes */
+/* Underlines links when the mouse moves over them,
+   providing visual feedback to the user. */
+
+.home-bar a:hover {
+    text-decoration: underline;
+}
+
+/* Highlights the current page with a golden underline
+   so users know where they are on the website. */
+
+.home-bar nav a[aria-current="page"] {
+    border-bottom: 2px solid var(--home-gold);
+}
+
+/* Styles the last navigation link, Register,
+   differently to encourage users to create an account. */
+
+.home-bar nav a:last-child {
+    background-color: var(--home-sage);
+    color: var(--home-green);
+    padding: 5px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+
+/* 4. Hero Section */
+
+/* The hero is the first main section visitors see.
+   Extra padding makes the introduction stand out. */
+
+.home-banner {
+    background-color: var(--home-sage);
+    padding: 80px 25px;
+}
+
+/* Places the introductory text and plant illustration
+   beside each other using Flexbox. */
+
+.hero-content {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+/* Allows the text to fill the available space
+   beside the plant illustration. */
+
+.hero-text {
+    flex: 1;
+}
+
+/* The eyebrow is the small uppercase text
+   displayed above the main heading. */
+
+.hero-text .eyebrow {
+    color: var(--home-green);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+/* Georgia creates a softer, more natural appearance
+   that matches Sprowtly's botanical theme.
+   It also works without downloading an external font. */
+
+.hero-text h1 {
+    font-family: Georgia, serif;
+    font-size: 72px;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+}
+
+/* Limits paragraph width to make the introduction
+   easier to read. */
+
+.hero-text p {
+    max-width: 500px;
+    font-size: 20px;
+}
+
+/* Places the Get Started and Explore buttons together.
+   Flex-wrap prevents them from overflowing. */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+
+/* 5. Buttons */
+
+/* These shared properties keep all action buttons
+   consistent in size, shape, and appearance.
+
+   Inline-block allows links to have padding like buttons.
+   Transition makes hover changes appear smoothly. */
+
+.home-button,
+.outline-button,
+.join-button {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+/* The solid green button represents a primary action. */
+
+.home-button {
+    background-color: var(--home-green);
+    color: white;
+    border: 2px solid var(--home-green);
+}
+
+/* The outlined button represents a secondary action. */
+
+.outline-button {
+    color: var(--home-green);
+    border: 2px solid var(--home-green);
+}
+
+/* TranslateY moves the button upward slightly on hover.
+   A negative value moves the element up. */
+
+.home-button:hover {
+    background-color: #1e422f;
+    transform: translateY(-3px);
+}
+
+.outline-button:hover {
+    background-color: var(--home-cream);
+    transform: translateY(-3px);
+}
+
+/* Gold makes the final registration button stand out
+   against the dark green background. */
+
+.join-button {
+    background-color: var(--home-gold);
+    color: var(--home-green);
+}
+
+.join-button:hover {
+    background-color: var(--home-light-gold);
+    transform: translateY(-3px);
+}
+
+
+/* 6. Decorative CSS Plant */
+
+/* The plant is created entirely with CSS shapes.
+   This avoids needing an external image file.
+
+   Position relative allows the individual plant pieces
+   to be positioned inside this circular container. */
+
 .home-plant {
     position: relative;
     flex-shrink: 0;
-    width: 180px;
-    height: 180px;
-    background-color: var(--home-sage);
+    width: 300px;
+    height: 300px;
+    background-color: var(--home-cream);
+    border: 8px solid #d3dfc3;
     border-radius: 50%;
 }
+
+/* Absolute positioning allows each plant piece
+   to be placed at specific coordinates. */
 
 .home-plant div {
     position: absolute;
 }
 
+/* Creates the plant's stem using a narrow rectangle. */
+
 .home-stem {
-    left: 86px;
-    top: 35px;
-    width: 6px;
-    height: 110px;
+    left: 138px;
+    top: 65px;
+    width: 8px;
+    height: 150px;
     background-color: var(--home-green);
+    border-radius: 5px;
 }
 
-.home-leaf-left, .home-leaf-right {
-    width: 66px;
-    height: 58px;
-}
+/* Rounds opposite corners of a rectangle
+   to create the shape of a leaf. */
 
 .home-leaf-left {
-    top: 39px;
-    left: 22px;
+    top: 90px;
+    left: 45px;
+    width: 100px;
+    height: 80px;
     background-color: #a7c58d;
-    border-radius: 0 65px;
+    border-radius: 0 100px;
 }
+
+/* Reverses the rounded corners so the second leaf
+   faces the opposite direction. */
 
 .home-leaf-right {
-    top: 5px;
-    left: 88px;
+    top: 40px;
+    left: 145px;
+    width: 100px;
+    height: 80px;
     background-color: #53744c;
-    border-radius: 65px 0;
+    border-radius: 100px 0;
 }
+
+/* Creates the flowerpot using a tan rectangle
+   with rounded bottom corners. */
 
 .home-pot {
-    bottom: 0;
-    left: 52px;
-    width: 54px;
-    box-sizing: content-box;
-    border-top: 45px solid #c99d70;
-    border-left: 11px solid transparent;
-    border-right: 11px solid transparent;
+    bottom: 25px;
+    left: 80px;
+    width: 125px;
+    height: 85px;
+    background-color: #c99d70;
+    border-radius: 8px 8px 35px 35px;
 }
 
-/* Benefits, volunteers, nonprofits and team */
+/* The before pseudo-element creates the rim of the pot
+   without requiring another element in the HTML. */
+
+.home-pot::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -8px;
+    width: 141px;
+    height: 20px;
+    background-color: #ddb78d;
+    border-radius: 5px;
+}
+
+/* The after pseudo-element creates a decorative sun.
+   A border-radius of 50% turns a square into a circle. */
+
+.home-plant::after {
+    content: "";
+    position: absolute;
+    top: 25px;
+    left: 35px;
+    width: 35px;
+    height: 35px;
+    background-color: var(--home-gold);
+    border-radius: 50%;
+}
+
+
+/* 7. Section Headings */
+
+/* Centers the introductory headings for both sections. */
+
+.how-it-works,
+.role-section {
+    text-align: center;
+}
+
+/* The greater-than symbol selects only h2 elements
+   that are direct children of these sections.
+   This prevents headings inside cards from being affected. */
+
+.how-it-works > h2,
+.role-section > h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+}
+
+/* Adds space between the section description and cards.
+   Important overrides the general paragraph margin rule. */
+
+.section-description {
+    color: #526456;
+    margin-bottom: 30px !important;
+}
+
+
+/* 8. How Sprowtly Works */
+
+/* Flexbox arranges the cards horizontally. */
+
 .home-row {
     display: flex;
-    flex-direction: column;
-    gap: 16px;
+    gap: 24px;
 }
 
-.home-row article, .home-row > p {
+/* Flex 1 gives each card an equal share of available space.
+   Rounded corners create a softer appearance. */
+
+.home-row article {
     flex: 1;
-    padding: 20px;
-    background-color: var(--home-sage);
-    border-radius: 12px;
+    padding: 30px;
+    border-radius: 16px;
+    transition: transform 0.2s;
 }
 
-.sprowtly-home .home-row h3, .sprowtly-home .home-roles h2 {
+/* Slightly lifts a card when the mouse hovers over it. */
+
+.home-row article:hover {
+    transform: translateY(-5px);
+}
+
+/* A subtle border and shadow separate the white cards
+   from the cream background. */
+
+.step-card {
+    background-color: var(--home-white);
+    border: 1px solid #e0e5d9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Enlarges the decorative icons inside the cards. */
+
+.home-icon {
+    display: inline-block;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.step-card h3 {
     font-size: 23px;
-    margin-bottom: 6px;
 }
 
-.sprowtly-home .home-roles h2 {
-    color: #171914;
+.step-card p {
+    font-size: 16px;
 }
 
-/* Tablet and desktop */
-@media (min-width: 640px) {
+
+/* 9. Volunteer and Nonprofit Cards */
+
+/* Left-aligns the role cards to make their
+   descriptions and feature lists easier to read. */
+
+.home-roles {
+    text-align: left;
+}
+
+/* Column direction arranges the content vertically
+   inside each individual card. */
+
+.home-roles article {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Different background colors visually distinguish
+   the two available account types. */
+
+.volunteer-card {
+    background-color: var(--home-sage);
+}
+
+.nonprofit-card {
+    background-color: var(--home-light-gold);
+}
+
+.home-roles h2 {
+    font-size: 28px;
+}
+
+/* Controls the indentation and spacing of feature lists. */
+
+.home-roles ul {
+    padding-left: 22px;
+    margin: 22px 0;
+}
+
+.home-roles li {
+    margin-bottom: 10px;
+}
+
+/* Auto top margin pushes each button to the bottom
+   of its card so both buttons remain aligned,
+   even if the descriptions have different lengths. */
+
+.home-roles .home-button {
+    margin-top: auto;
+}
+
+
+/* 10. Join Sprowtly Section */
+
+/* Creates a contrasting call-to-action banner
+   encouraging visitors to register. */
+
+.home-join {
+    background-color: var(--home-green);
+    color: white;
+    text-align: center;
+    padding: 50px 25px;
+    border-radius: 20px;
+}
+
+/* Overrides the default green heading color
+   so the heading remains readable on dark green. */
+
+.sprowtly-home .home-join h2 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 36px;
+}
+
+.home-join p {
+    margin-bottom: 24px;
+}
+
+
+/* 11. Footer */
+
+/* Matches the footer to the navigation bar
+   to maintain consistent branding. */
+
+.sprowtly-home footer {
+    background-color: var(--home-green);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 15px;
+}
+
+/* Styles the Back to Top navigation link. */
+
+.sprowtly-home footer a {
+    display: inline-block;
+    color: white;
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+.sprowtly-home footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* 12. Keyboard Accessibility */
+
+/* Focus-visible adds a noticeable outline when
+   users navigate through links using their keyboard.
+   This helps users who cannot use a mouse. */
+
+.sprowtly-home a:focus-visible {
+    outline: 3px solid #ad511a;
+    outline-offset: 5px;
+}
+
+/* White outlines provide better visibility
+   against dark green backgrounds. */
+
+.sprowtly-home header a:focus-visible,
+.sprowtly-home footer a:focus-visible,
+.home-join a:focus-visible {
+    outline-color: white;
+}
+
+
+/* 13. Tablet Layout */
+
+/* Media queries apply different styles depending
+   on the width of the user's screen.
+
+   These styles activate on screens that are
+   900 pixels wide or smaller. */
+
+@media (max-width: 900px) {
+
+    /* Stacks the logo above the navigation links. */
+
     .home-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        flex-direction: column;
+        gap: 15px;
     }
+
+    /* Reduces the heading size for smaller screens. */
+
+    .hero-text h1 {
+        font-size: 54px;
+    }
+
+    /* Places the plant underneath the introduction
+       instead of beside it. */
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text p {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    /* Reduces card padding to save horizontal space. */
+
+    .home-row article {
+        padding: 22px;
+    }
+
+}
+
+
+/* 14. Mobile Layout */
+
+/* These additional styles activate on screens
+   that are 600 pixels wide or smaller.
+   They help prevent horizontal scrolling. */
+
+@media (max-width: 600px) {
+
+    .home-banner {
+        padding: 45px 20px;
+    }
+
+    .hero-text h1 {
+        font-size: 46px;
+    }
+
+    .hero-text p {
+        font-size: 17px;
+    }
+
+    /* Reduces navigation spacing on narrow screens. */
 
     .home-bar nav {
-        gap: 22px;
+        gap: 12px;
+        font-size: 15px;
     }
 
-    .home-row, .sprowtly-home #about {
-        flex-direction: row;
+    /* Stacks cards vertically so their content
+       has enough room on mobile devices. */
+
+    .home-row {
+        flex-direction: column;
     }
 
-    .sprowtly-home #about, .home-roles {
-        text-align: left;
+    .home-content section {
+        margin: 40px 0;
     }
+
+    /* Scale 0.8 displays the plant at 80% of its size.
+       Negative margins reduce extra surrounding space. */
+
+    .home-plant {
+        transform: scale(0.8);
+        margin: -20px 0;
+    }
+
+    /* Stacks the main buttons vertically
+       for easier interaction on mobile devices. */
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .how-it-works > h2,
+    .role-section > h2,
+    .sprowtly-home .home-join h2 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* 15. Reduced Motion Accessibility */
+
+/* Detects whether the user has enabled reduced motion
+   in their device's accessibility settings.
+
+   Disables decorative movement for users who
+   may experience discomfort from animations. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sprowtly-home a,
+    .home-row article {
+        transition: none;
+    }
+
+    .home-button:hover,
+    .outline-button:hover,
+    .join-button:hover,
+    .home-row article:hover {
+        transform: none;
+    }
+
 }
